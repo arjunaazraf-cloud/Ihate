@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Soal Bahasa Indonesia Kelas 6</title>
+<title>Soal Bahasa Indonesia</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,8 +12,11 @@
   .intro-wrap { text-align: center; padding: 2rem 0; }
   .intro-icon { font-size: 56px; margin-bottom: 1rem; }
   .intro-title { font-size: 28px; font-weight: 700; color: #1d4ed8; margin-bottom: 8px; }
-  .intro-sub { font-size: 15px; color: #666; margin-bottom: 2rem; line-height: 1.8; }
-  .start-btn { background: #2563eb; color: #fff; border: none; border-radius: 10px; padding: 14px 36px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; }
+  .intro-sub { font-size: 15px; color: #666; margin-bottom: 1.5rem; line-height: 1.8; }
+  .sound-btn { background: #eff6ff; color: #1d4ed8; border: 2px solid #2563eb; border-radius: 10px; padding: 10px 24px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 1rem; transition: all 0.15s; }
+  .sound-btn:hover { background: #dbeafe; }
+  .sound-btn.active { background: #2563eb; color: #fff; }
+  .start-btn { background: #2563eb; color: #fff; border: none; border-radius: 10px; padding: 14px 36px; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s; margin-top: 0.5rem; }
   .start-btn:hover { background: #1d4ed8; }
   .timer-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .timer-box { font-size: 15px; font-weight: 700; padding: 6px 14px; border-radius: 99px; transition: background 0.3s, color 0.3s; }
@@ -43,7 +46,7 @@
   .feedback-box.timeout { background: #fef9c3; color: #a16207; }
   .feedback-box i { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
   .nav-row { display: flex; justify-content: flex-end; }
-  .next-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.15s; }
+  .next-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
   .next-btn:hover { background: #1d4ed8; }
   .result-wrap { text-align: center; padding: 1rem 0; }
   .score-circle { width: 110px; height: 110px; border-radius: 50%; background: #dbeafe; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 3px solid #2563eb; }
@@ -56,7 +59,7 @@
   .ans-item:last-child { border-bottom: none; }
   .ans-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
   .ans-q { color: #888; margin-bottom: 2px; font-size: 13px; }
-  .restart-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 11px 26px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s; }
+  .restart-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 11px 26px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .restart-btn:hover { background: #1d4ed8; }
   @media (max-width: 480px) { .options-grid { grid-template-columns: 1fr; } .card { padding: 1.25rem; } }
 </style>
@@ -65,15 +68,14 @@
 <div class="card"><div id="root"></div></div>
 <script>
 const MUSIC_URL = 'https://arjunaazraf-cloud.github.io/Funny-carrot/musik.mp3';
-const READ_TIME = 5;
-const ANSWER_TIME = 30;
+const READ_TIME = 5, ANSWER_TIME = 30;
 
 const questions = [
   { q: "1. Kalimat berikut yang menggunakan ejaan yang tepat adalah...", options: ["A. Di mana kamu membeli buku itu?", "B. Dimana kamu membeli buku itu?", "C. Di mana kamu membeli buku itu ?", "D. Di mana kamu membeli buku itu."], answer: 0, explanation: "'Di mana' ditulis terpisah dan diakhiri tanda tanya tanpa spasi sebelumnya." },
   { q: "2. Kata 'ambigu' memiliki arti...", options: ["A. Jelas", "B. Bermakna ganda", "C. Sulit dipahami", "D. Tidak logis"], answer: 1, explanation: "Ambigu berarti bermakna ganda atau dapat ditafsirkan lebih dari satu makna." },
   { q: "3. Ide pokok paragraf biasanya terletak pada...", options: ["A. Kalimat penjelas", "B. Kalimat utama", "C. Kalimat penutup", "D. Kata kunci"], answer: 1, explanation: "Ide pokok atau gagasan utama terdapat pada kalimat utama paragraf." },
   { q: "4. Berikut ini yang merupakan kalimat tidak efektif adalah...", options: ["A. Ibu memasak di dapur.", "B. Para siswa-siswa sedang upacara.", "C. Kami akan berdiskusi besok.", "D. Ayah pergi ke kantor."], answer: 1, explanation: "'Para' sudah bermakna jamak, sehingga 'siswa-siswa' menjadi pemborosan kata." },
-  { q: "5. Sinonim kata 'absen' adalah...", options: ["A. Hadir", "B. Alpa", "C. Izin", "D. Sakit"], answer: 1, explanation: "Sinonim (persamaan kata) dari 'absen' adalah 'alpa' yang berarti tidak hadir." },
+  { q: "5. Sinonim kata 'absen' adalah...", options: ["A. Hadir", "B. Alpa", "C. Izin", "D. Sakit"], answer: 1, explanation: "Sinonim dari 'absen' adalah 'alpa' yang berarti tidak hadir." },
   { q: "6. Antonim kata 'optimis' adalah...", options: ["A. Pesimis", "B. Realistis", "C. Idealistis", "D. Materialistis"], answer: 0, explanation: "Antonim (lawan kata) dari 'optimis' adalah 'pesimis'." },
   { q: "7. 'Kuda hitam' dalam kalimat 'Tim itu menjadi kuda hitam di turnamen' bermakna...", options: ["A. Kuda berwarna hitam", "B. Pesaing yang tidak diperhitungkan tapi menang", "C. Pemain pengganti", "D. Tim yang kalah"], answer: 1, explanation: "'Kuda hitam' adalah ungkapan untuk pesaing yang awalnya tidak diperhitungkan namun berhasil menang." },
   { q: "8. Kalimat majemuk setara ditandai dengan konjungsi...", options: ["A. Karena, sebab, oleh karena", "B. Jika, apabila, asalkan", "C. Dan, tetapi, sedangkan", "D. Agar, supaya, untuk"], answer: 2, explanation: "Konjungsi kalimat majemuk setara: dan, tetapi, sedangkan, atau, lalu." },
@@ -83,8 +85,8 @@ const questions = [
   { q: "12. Kata baku yang tepat adalah...", options: ["A. Apotik", "B. Antri", "C. Apotek", "D. Jaman"], answer: 2, explanation: "Kata baku yang benar adalah 'apotek', bukan 'apotik'." },
   { q: "13. Makna imbuhan me-kan pada kata 'menjalankan' adalah...", options: ["A. Menjadi", "B. Melakukan untuk orang lain", "C. Membuat jadi", "D. Melakukan perbuatan"], answer: 3, explanation: "Imbuhan me-kan pada 'menjalankan' bermakna melakukan suatu perbuatan." },
   { q: "14. Kalimat berikut yang merupakan fakta adalah...", options: ["A. Belajar di pagi hari sangat menyenangkan.", "B. Indonesia merdeka pada 17 Agustus 1945.", "C. Menurut saya, matematika itu sulit.", "D. Pemandangan di pantai ini indah sekali."], answer: 1, explanation: "Fakta adalah pernyataan yang dapat dibuktikan kebenarannya secara objektif." },
-  { q: "15. Majas yang membandingkan dua hal secara langsung dengan kata 'seperti' adalah...", options: ["A. Metafora", "B. Personifikasi", "C. Simile", "D. Hiperbola"], answer: 2, explanation: "Simile adalah majas perbandingan yang menggunakan kata 'seperti', 'bagai', 'laksana'." },
-  { q: "16. 'Ia membanting tulang demi keluarga.' Makna ungkapan 'membanting tulang' adalah...", options: ["A. Berkelahi", "B. Bekerja keras", "C. Marah-marah", "D. Olahraga"], answer: 1, explanation: "'Membanting tulang' adalah ungkapan yang berarti bekerja keras." },
+  { q: "15. Majas yang membandingkan dua hal dengan kata 'seperti' adalah...", options: ["A. Metafora", "B. Personifikasi", "C. Simile", "D. Hiperbola"], answer: 2, explanation: "Simile adalah majas perbandingan yang menggunakan kata 'seperti', 'bagai', 'laksana'." },
+  { q: "16. Makna ungkapan 'membanting tulang' adalah...", options: ["A. Berkelahi", "B. Bekerja keras", "C. Marah-marah", "D. Olahraga"], answer: 1, explanation: "'Membanting tulang' adalah ungkapan yang berarti bekerja keras." },
   { q: "17. Paragraf yang kalimat utamanya di akhir disebut paragraf...", options: ["A. Deduktif", "B. Induktif", "C. Campuran", "D. Naratif"], answer: 1, explanation: "Paragraf induktif memiliki kalimat utama di bagian akhir paragraf." },
   { q: "18. Penulisan gelar yang benar adalah...", options: ["A. Prof. Dr. Bambang, S.H., M.H.", "B. Prof.Dr.Bambang S.H M.H", "C. Prof Dr Bambang SH MH", "D. Prof. Dr Bambang, SH, MH"], answer: 0, explanation: "Penulisan gelar harus menggunakan titik dan koma sesuai EYD." },
   { q: "19. Kata 'akomodasi' berarti...", options: ["A. Penolakan", "B. Penyesuaian", "C. Pertentangan", "D. Pemisahan"], answer: 1, explanation: "Akomodasi berarti penyesuaian atau fasilitas tempat tinggal sementara." },
@@ -93,79 +95,76 @@ const questions = [
   { q: "22. Teks yang bertujuan menggambarkan suatu objek secara rinci disebut teks...", options: ["A. Narasi", "B. Deskripsi", "C. Eksposisi", "D. Argumentasi"], answer: 1, explanation: "Teks deskripsi bertujuan menggambarkan objek secara rinci dan jelas." },
   { q: "23. Kata serapan dari bahasa Inggris 'system' yang baku adalah...", options: ["A. Sistim", "B. Sistem", "C. System", "D. Sestem"], answer: 1, explanation: "Kata serapan 'system' diserap menjadi 'sistem' dalam bahasa Indonesia." },
   { q: "24. 'Wajahnya bersinar bagai rembulan.' Majas yang digunakan adalah...", options: ["A. Personifikasi", "B. Metafora", "C. Simile", "D. Metonimia"], answer: 2, explanation: "Menggunakan kata 'bagai' sebagai pembanding = majas simile." },
-  { q: "25. Konjungsi yang menyatakan pertentangan adalah...", options: ["A. Dan", "B. Atau", "C. Tetapi", "D. Karena"], answer: 2, explanation: "'Tetapi' adalah konjungsi pertentangan. 'Dan' = penambahan, 'atau' = pilihan, 'karena' = sebab." },
+  { q: "25. Konjungsi yang menyatakan pertentangan adalah...", options: ["A. Dan", "B. Atau", "C. Tetapi", "D. Karena"], answer: 2, explanation: "'Tetapi' adalah konjungsi pertentangan." },
   { q: "26. Kalimat tanya yang tidak memerlukan jawaban disebut kalimat...", options: ["A. Tanya biasa", "B. Tanya tersamar", "C. Tanya retoris", "D. Tanya konfirmasi"], answer: 2, explanation: "Kalimat tanya retoris adalah pertanyaan yang tidak membutuhkan jawaban." },
   { q: "27. Penulisan bilangan yang benar adalah...", options: ["A. 2 orang siswa", "B. Dua orang siswa", "C. 2 Orang Siswa", "D. dua Orang siswa"], answer: 1, explanation: "Bilangan yang dapat ditulis satu atau dua kata ditulis dengan huruf." },
-  { q: "28. 'Buku itu dibaca oleh Ani.' Kalimat tersebut merupakan kalimat...", options: ["A. Aktif", "B. Pasif", "C. Imperatif", "D. Interogatif"], answer: 1, explanation: "Kalimat pasif ditandai dengan predikat ber-awalan 'di-' dan pelaku didahului 'oleh'." },
+  { q: "28. 'Buku itu dibaca oleh Ani.' Kalimat tersebut merupakan kalimat...", options: ["A. Aktif", "B. Pasif", "C. Imperatif", "D. Interogatif"], answer: 1, explanation: "Kalimat pasif ditandai predikat ber-awalan 'di-' dan pelaku didahului 'oleh'." },
   { q: "29. Amanat dalam cerita disebut juga...", options: ["A. Tema", "B. Alur", "C. Latar", "D. Pesan moral"], answer: 3, explanation: "Amanat adalah pesan moral yang ingin disampaikan pengarang melalui cerita." },
-  { q: "30. Penulisan daftar pustaka yang benar untuk buku adalah...", options: ["A. Keraf, Gorys. 2007. Diksi dan Gaya Bahasa. Jakarta: Gramedia.", "B. Gorys Keraf. 2007. Diksi dan Gaya Bahasa. Jakarta: Gramedia.", "C. Keraf, Gorys, Diksi dan Gaya Bahasa, Jakarta, Gramedia, 2007.", "D. Gorys Keraf, Diksi dan Gaya Bahasa, 2007, Jakarta: Gramedia."], answer: 0, explanation: "Format daftar pustaka: Nama belakang, Nama depan. Tahun. Judul. Kota: Penerbit." }
+  { q: "30. Penulisan daftar pustaka yang benar untuk buku adalah...", options: ["A. Keraf, Gorys. 2007. Diksi dan Gaya Bahasa. Jakarta: Gramedia.", "B. Gorys Keraf. 2007. Diksi dan Gaya Bahasa. Jakarta: Gramedia.", "C. Keraf, Gorys, Diksi dan Gaya Bahasa, Jakarta, Gramedia, 2007.", "D. Gorys Keraf, Diksi dan Gaya Bahasa, 2007, Jakarta: Gramedia."], answer: 0, explanation: "Format: Nama belakang, Nama depan. Tahun. Judul. Kota: Penerbit." }
 ];
 
 let current = 0, selected = null, score = 0, userAnswers = [];
 let timerInterval = null, phase = 'reading', timeLeft = READ_TIME;
-let bgm = null;
+let bgm = null, audioUnlocked = false;
+let audioCtx = null;
 const root = document.getElementById('root');
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function unlockAudio() {
+  try {
+    const ctx = getCtx();
+    const buf = ctx.createBuffer(1,1,22050);
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.connect(ctx.destination); src.start(0);
+    audioUnlocked = true;
+  } catch(e) {}
+  // Also unlock Audio element
+  const a = new Audio(MUSIC_URL);
+  a.volume = 0;
+  a.play().then(() => { a.pause(); audioUnlocked = true; }).catch(() => {});
+  document.getElementById('sound-btn').textContent = '🔊 Suara Aktif!';
+  document.getElementById('sound-btn').classList.add('active');
+}
 
 function startBGM() {
   stopBGM();
   bgm = new Audio(MUSIC_URL);
   bgm.loop = true; bgm.volume = 0.5;
-  bgm.play().catch(() => {});
+  const p = bgm.play();
+  if (p) p.catch(() => {});
 }
 function stopBGM() {
   if (bgm) { bgm.pause(); bgm.currentTime = 0; bgm = null; }
 }
+function playBeep(freq, type, vol, dur) {
+  try {
+    const ctx = getCtx();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = freq; o.type = type;
+    g.gain.setValueAtTime(vol, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o.start(ctx.currentTime); o.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
 function playTimeoutSound() {
   stopBGM();
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [880,660,440,330].forEach((freq,i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.connect(g); g.connect(ctx.destination);
-      o.frequency.value = freq; o.type = 'square';
-      g.gain.setValueAtTime(0.3, ctx.currentTime+i*0.18);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+i*0.18+0.15);
-      o.start(ctx.currentTime+i*0.18); o.stop(ctx.currentTime+i*0.18+0.15);
-    });
-  } catch(e) {}
+  [880,660,440,330].forEach((f,i) => setTimeout(() => playBeep(f,'square',0.3,0.15), i*180));
 }
 function playCorrectSound() {
   stopBGM();
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [523,659,784].forEach((freq,i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.connect(g); g.connect(ctx.destination);
-      o.frequency.value = freq; o.type = 'sine';
-      g.gain.setValueAtTime(0.2, ctx.currentTime+i*0.12);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+i*0.12+0.1);
-      o.start(ctx.currentTime+i*0.12); o.stop(ctx.currentTime+i*0.12+0.1);
-    });
-  } catch(e) {}
+  [523,659,784].forEach((f,i) => setTimeout(() => playBeep(f,'sine',0.2,0.1), i*120));
 }
 function playWrongSound() {
   stopBGM();
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.connect(g); g.connect(ctx.destination);
-    o.frequency.value = 220; o.type = 'sawtooth';
-    g.gain.setValueAtTime(0.2, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.4);
-    o.start(ctx.currentTime); o.stop(ctx.currentTime+0.4);
-  } catch(e) {}
+  playBeep(220,'sawtooth',0.2,0.4);
 }
-function playReadingBeep() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.connect(g); g.connect(ctx.destination);
-    o.frequency.value = 660; o.type = 'sine';
-    g.gain.setValueAtTime(0.08, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.08);
-    o.start(ctx.currentTime); o.stop(ctx.currentTime+0.08);
-  } catch(e) {}
-}
+function playReadingBeep() { playBeep(660,'sine',0.08,0.08); }
 
 function stopTimer() { clearInterval(timerInterval); }
 function startReadingPhase() {
@@ -223,10 +222,7 @@ function onTimeout() {
       <div><strong>Waktu habis!</strong> Jawaban yang benar: ${q.options[q.answer]}</div>
     </div>`;
   const isLast = current === questions.length - 1;
-  document.getElementById('nav').innerHTML = `
-    <button class="next-btn" onclick="next()">
-      ${isLast ? 'Lihat Hasil' : 'Soal Berikutnya'} <i class="ti ti-arrow-right"></i>
-    </button>`;
+  document.getElementById('nav').innerHTML = `<button class="next-btn" onclick="next()">${isLast?'Lihat Hasil':'Soal Berikutnya'} <i class="ti ti-arrow-right"></i></button>`;
 }
 
 function renderIntro() {
@@ -241,6 +237,9 @@ function renderIntro() {
         ⏱ <strong>30 detik</strong> untuk menjawab (+ musik!)<br>
         Waktu habis = soal otomatis lanjut
       </div>
+      <div style="margin-bottom:1rem;">
+        <button class="sound-btn" id="sound-btn" onclick="unlockAudio()">🔇 Aktifkan Suara dulu!</button>
+      </div>
       <button class="start-btn" onclick="startQuiz()">
         <i class="ti ti-pencil"></i> Kerjakan Soal
       </button>
@@ -251,7 +250,6 @@ function startQuiz() {
   current = 0; selected = null; score = 0; userAnswers = [];
   render();
 }
-
 function render() {
   if (current >= questions.length) { stopTimer(); stopBGM(); renderResult(); return; }
   stopTimer(); stopBGM(); selected = null;
@@ -267,14 +265,13 @@ function render() {
     </div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
     <div class="question-text">${q.q}</div>
-    <div class="options-grid" id="opts">
-      ${q.options.map((opt,i) => `<button class="option-btn locked" id="opt-${i}" onclick="choose(${i})" disabled>${opt}</button>`).join('')}
+    <div class="options-grid">
+      ${q.options.map((opt,i)=>`<button class="option-btn locked" id="opt-${i}" onclick="choose(${i})" disabled>${opt}</button>`).join('')}
     </div>
     <div id="feedback"></div>
     <div class="nav-row" id="nav"></div>`;
   startReadingPhase();
 }
-
 function choose(idx) {
   if (selected !== null || phase === 'reading') return;
   stopTimer(); stopBGM();
@@ -286,23 +283,18 @@ function choose(idx) {
   for (let i = 0; i < q.options.length; i++) {
     const btn = document.getElementById('opt-'+i);
     btn.disabled = true;
-    if (i === q.answer) btn.classList.add(idx === i ? 'correct' : 'reveal-correct');
-    else if (i === idx && !isCorrect) btn.classList.add('wrong');
+    if (i === q.answer) btn.classList.add(idx===i?'correct':'reveal-correct');
+    else if (i===idx && !isCorrect) btn.classList.add('wrong');
   }
   document.getElementById('feedback').innerHTML = `
-    <div class="feedback-box ${isCorrect ? 'correct' : 'wrong'}">
-      <i class="ti ${isCorrect ? 'ti-circle-check' : 'ti-circle-x'}"></i>
-      <div><strong>${isCorrect ? 'Benar!' : 'Kurang tepat.'}</strong> ${q.explanation}</div>
+    <div class="feedback-box ${isCorrect?'correct':'wrong'}">
+      <i class="ti ${isCorrect?'ti-circle-check':'ti-circle-x'}"></i>
+      <div><strong>${isCorrect?'Benar!':'Kurang tepat.'}</strong> ${q.explanation}</div>
     </div>`;
   const isLast = current === questions.length - 1;
-  document.getElementById('nav').innerHTML = `
-    <button class="next-btn" onclick="next()">
-      ${isLast ? 'Lihat Hasil' : 'Soal Berikutnya'} <i class="ti ti-arrow-right"></i>
-    </button>`;
+  document.getElementById('nav').innerHTML = `<button class="next-btn" onclick="next()">${isLast?'Lihat Hasil':'Soal Berikutnya'} <i class="ti ti-arrow-right"></i></button>`;
 }
-
 function next() { current++; render(); }
-
 function renderResult() {
   const pct = Math.round((score/questions.length)*100);
   const verdict = pct===100?"Sempurna! 🎉":pct>=80?"Bagus Sekali! 👏":pct>=60?"Cukup Bagus! 👍":"Tetap Semangat! 💪";
@@ -315,21 +307,17 @@ function renderResult() {
       <div class="result-title">${verdict}</div>
       <div class="result-sub">Kamu menjawab ${score} dari ${questions.length} soal dengan benar.</div>
       <div class="result-answers">
-        ${userAnswers.map(a => `<div class="ans-item">
+        ${userAnswers.map(a=>`<div class="ans-item">
           <i class="ans-icon ti ${a.isCorrect?'ti-circle-check':'ti-circle-x'}" style="color:${a.isCorrect?'#2563eb':'#dc2626'}"></i>
           <div>
             <div class="ans-q">${a.q}</div>
-            <div>${a.isCorrect
-              ? `<span style="color:#2563eb">${a.correct}</span>`
-              : `<span style="color:#dc2626;text-decoration:line-through">${a.chosen}</span> → <span style="color:#2563eb">${a.correct}</span>`}
-            </div>
+            <div>${a.isCorrect?`<span style="color:#2563eb">${a.correct}</span>`:`<span style="color:#dc2626;text-decoration:line-through">${a.chosen}</span> → <span style="color:#2563eb">${a.correct}</span>`}</div>
           </div>
         </div>`).join('')}
       </div>
       <button class="restart-btn" onclick="renderIntro()"><i class="ti ti-refresh"></i> Ulangi Kuis</button>
     </div>`;
 }
-
 renderIntro();
 </script>
 </body>
